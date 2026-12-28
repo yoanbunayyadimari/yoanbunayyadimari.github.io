@@ -1,0 +1,2252 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Portofolio resmi Yoan Bunayya — Networking & AIoT Enthusiast, Ketua UP TKJ SMKN 3 Kota Bekasi, Ex-IT Intern Korps Sabhara Baharkam Polri, Ex-Trikara Karate Captain." />
+  <title>Yoan Bunayya — Network, AIoT & Cyber Security Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #050811;
+      --bg-elev: #0b1120;
+      --bg-card: rgba(13, 20, 38, 0.72);
+      --bg-card-solid: #0d1426;
+      --border: rgba(56, 189, 248, 0.14);
+      --border-strong: rgba(34, 211, 238, 0.42);
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --cyan: #22d3ee;
+      --cyan-soft: rgba(34, 211, 238, 0.12);
+      --violet: #a78bfa;
+      --violet-soft: rgba(167, 139, 250, 0.12);
+      --emerald: #34d399;
+      --emerald-soft: rgba(52, 211, 153, 0.12);
+      --amber: #fbbf24;
+      --amber-soft: rgba(251, 191, 36, 0.14);
+      --rose: #fb7185;
+      --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+      --radius: 16px;
+      --radius-sm: 10px;
+      --shadow-glow: 0 18px 50px -18px rgba(34, 211, 238, 0.25);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-padding-top: 84px; }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+      background-image:
+        linear-gradient(rgba(34, 211, 238, 0.032) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(34, 211, 238, 0.032) 1px, transparent 1px);
+      background-size: 44px 44px;
+    }
+
+    /* Ambient Glows & Spotlight */
+    .ambient-top {
+      position: fixed;
+      top: -220px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 900px;
+      height: 520px;
+      background: radial-gradient(circle, rgba(34, 211, 238, 0.14) 0%, rgba(167, 139, 250, 0.08) 42%, transparent 72%);
+      filter: blur(70px);
+      pointer-events: none;
+      z-index: -2;
+    }
+
+    .spotlight {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      background: radial-gradient(520px circle at var(--mx, 50%) var(--my, 20%), rgba(34, 211, 238, 0.055), transparent 65%);
+      transition: background 0.1s linear;
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #050811; }
+    ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #334155; }
+
+    /* Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: rgba(5, 8, 17, 0.82);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.09);
+    }
+
+    .nav-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0.9rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      text-decoration: none;
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.98rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--cyan), #6366f1);
+      display: grid;
+      place-items: center;
+      color: #050811;
+      font-size: 0.8rem;
+      font-weight: 800;
+      box-shadow: 0 0 18px rgba(34, 211, 238, 0.35);
+    }
+
+    .brand span.accent { color: var(--cyan); }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    nav a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 500;
+      padding: 0.45rem 0.78rem;
+      border-radius: 8px;
+      transition: color 0.2s, background 0.2s;
+    }
+
+    nav a:hover, nav a.active {
+      color: var(--cyan);
+      background: rgba(34, 211, 238, 0.08);
+    }
+
+    .nav-cta {
+      background: linear-gradient(135deg, #06b6d4, #6366f1);
+      color: #fff !important;
+      padding: 0.5rem 0.95rem !important;
+      font-weight: 600 !important;
+      border-radius: 8px;
+      margin-left: 0.4rem;
+      box-shadow: 0 6px 18px -6px rgba(6, 182, 212, 0.6);
+    }
+
+    .nav-cta:hover { filter: brightness(1.1); background: linear-gradient(135deg, #06b6d4, #6366f1) !important; }
+
+    .hamburger {
+      display: none;
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.45rem 0.65rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1.15rem;
+    }
+
+    .mobile-menu {
+      display: none;
+      flex-direction: column;
+      gap: 0.25rem;
+      padding: 0.75rem 1.5rem 1.25rem;
+      border-top: 1px solid rgba(148, 163, 184, 0.08);
+      background: rgba(5, 8, 17, 0.96);
+    }
+
+    .mobile-menu.open { display: flex; }
+
+    .mobile-menu a {
+      color: var(--text-muted);
+      text-decoration: none;
+      padding: 0.6rem 0.75rem;
+      border-radius: 8px;
+      font-size: 0.92rem;
+    }
+    .mobile-menu a:hover { background: var(--cyan-soft); color: var(--cyan); }
+
+    /* Main Container */
+    main {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 1.5rem 5rem;
+    }
+
+    /* Reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.78rem 1.35rem;
+      border-radius: 11px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      font-family: inherit;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #06b6d4, #6366f1);
+      color: #fff;
+      box-shadow: 0 10px 26px -10px rgba(6, 182, 212, 0.65);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 32px -10px rgba(6, 182, 212, 0.8);
+    }
+
+    .btn-secondary {
+      background: rgba(15, 23, 42, 0.82);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-strong);
+      color: var(--cyan);
+      background: rgba(15, 23, 42, 0.95);
+    }
+
+    .btn-sm {
+      padding: 0.5rem 0.9rem;
+      font-size: 0.8rem;
+      border-radius: 8px;
+    }
+
+    /* HERO SECTION (Garry Audie Layout + Cyber Aesthetic) */
+    .hero {
+      padding: 4.5rem 0 3.5rem;
+      display: grid;
+      grid-template-columns: 1.25fr 0.85fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.38rem 0.9rem;
+      border-radius: 999px;
+      background: rgba(34, 211, 238, 0.08);
+      border: 1px solid rgba(34, 211, 238, 0.25);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--cyan);
+      margin-bottom: 1.25rem;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.7);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.7); }
+      70% { box-shadow: 0 0 0 9px rgba(52, 211, 153, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
+    }
+
+    .hero-eyebrow {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      font-weight: 500;
+      margin-bottom: 0.25rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 5.2vw, 3.9rem);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.035em;
+      margin-bottom: 0.9rem;
+    }
+
+    .gradient-text {
+      background: linear-gradient(125deg, #22d3ee 0%, #818cf8 55%, #c084fc 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-headline {
+      font-family: var(--font-mono);
+      font-size: 0.92rem;
+      color: #cbd5e1;
+      background: rgba(15, 23, 42, 0.65);
+      border-left: 3px solid var(--cyan);
+      padding: 0.6rem 0.9rem;
+      border-radius: 0 10px 10px 0;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero-desc {
+      color: var(--text-muted);
+      font-size: 1rem;
+      max-width: 580px;
+      margin-bottom: 1.85rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      margin-bottom: 2.25rem;
+    }
+
+    /* Quick Stats Strip */
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.85rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(148, 163, 184, 0.12);
+    }
+
+    .stat-item {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .stat-num {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--text);
+      font-family: var(--font-mono);
+      line-height: 1.2;
+    }
+    .stat-num span { color: var(--cyan); }
+
+    .stat-label {
+      font-size: 0.76rem;
+      color: var(--text-dim);
+      margin-top: 0.15rem;
+    }
+
+    /* Hero Portrait Frame */
+    .hero-visual {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .portrait-shell {
+      position: relative;
+      width: 100%;
+      max-width: 370px;
+      aspect-ratio: 4 / 4.7;
+      border-radius: 24px;
+      padding: 10px;
+      background: linear-gradient(160deg, rgba(34, 211, 238, 0.45), rgba(99, 102, 241, 0.2), rgba(15, 23, 42, 0.9));
+      box-shadow: 0 30px 70px -25px rgba(34, 211, 238, 0.35);
+    }
+
+    .portrait-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 17px;
+      overflow: hidden;
+      background: linear-gradient(165deg, #0e172a 0%, #070b16 60%, #151231 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .portrait-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+
+    .portrait-fallback {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem;
+      background:
+        radial-gradient(circle at 50% 35%, rgba(34, 211, 238, 0.16), transparent 62%),
+        linear-gradient(165deg, #0f172a 0%, #070b16 100%);
+    }
+
+    .avatar-ring {
+      width: 118px;
+      height: 118px;
+      border-radius: 50%;
+      border: 2px solid rgba(34, 211, 238, 0.5);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-mono);
+      font-size: 2.3rem;
+      font-weight: 800;
+      color: var(--cyan);
+      background: rgba(34, 211, 238, 0.08);
+      box-shadow: 0 0 35px rgba(34, 211, 238, 0.25);
+      margin-bottom: 1.1rem;
+    }
+
+    .portrait-fallback h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+
+    .portrait-fallback p {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px dashed rgba(34, 211, 238, 0.35);
+      padding: 0.38rem 0.7rem;
+      border-radius: 8px;
+      margin-top: 0.65rem;
+    }
+
+    /* Floating Badges on Hero Photo */
+    .float-badge {
+      position: absolute;
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.6rem 0.85rem;
+      background: rgba(9, 14, 28, 0.92);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 12px;
+      box-shadow: 0 14px 30px -10px rgba(0, 0, 0, 0.75);
+      font-size: 0.76rem;
+      z-index: 3;
+      animation: floatY 4.5s ease-in-out infinite;
+    }
+    .float-badge.top-left { top: 24px; left: -24px; animation-delay: 0s; }
+    .float-badge.bottom-right { bottom: 32px; right: -20px; animation-delay: 1.8s; }
+
+    .float-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      font-size: 0.95rem;
+      background: var(--cyan-soft);
+      color: var(--cyan);
+    }
+    .float-icon.gold { background: var(--amber-soft); color: var(--amber); }
+
+    .float-badge strong { display: block; color: var(--text); font-size: 0.78rem; line-height: 1.2; }
+    .float-badge span { color: var(--text-muted); font-size: 0.7rem; }
+
+    @keyframes floatY {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-7px); }
+    }
+
+    /* Section Header */
+    section { padding-top: 5.5rem; }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .section-tag {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--cyan);
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      margin-bottom: 0.35rem;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.65rem, 3vw, 2.2rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+    }
+
+    .section-sub {
+      color: var(--text-muted);
+      font-size: 0.93rem;
+      max-width: 560px;
+      margin-top: 0.35rem;
+    }
+
+    /* Filter Pills */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.6rem;
+    }
+
+    .filter-btn {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      padding: 0.48rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      background: rgba(15, 23, 42, 0.65);
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover { color: var(--text); border-color: rgba(34, 211, 238, 0.4); }
+    .filter-btn.active {
+      background: rgba(34, 211, 238, 0.15);
+      color: var(--cyan);
+      border-color: var(--cyan);
+      box-shadow: 0 0 18px -6px rgba(34, 211, 238, 0.6);
+    }
+
+    /* Media Slot / Smart Image Wrapper */
+    .smart-img {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: linear-gradient(135deg, #0d1527 0%, #111834 100%);
+    }
+
+    .smart-img img {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.45s ease;
+    }
+
+    .smart-fallback {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 1rem;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(34, 211, 238, 0.16), transparent 55%),
+        radial-gradient(circle at 80% 80%, rgba(167, 139, 250, 0.16), transparent 55%),
+        linear-gradient(135deg, #0b1222 0%, #111936 100%);
+    }
+
+    .smart-fallback.theme-emerald {
+      background:
+        radial-gradient(circle at 25% 25%, rgba(52, 211, 153, 0.18), transparent 55%),
+        radial-gradient(circle at 80% 80%, rgba(34, 211, 238, 0.12), transparent 55%),
+        linear-gradient(135deg, #09181a 0%, #0b1628 100%);
+    }
+
+    .smart-fallback.theme-amber {
+      background:
+        radial-gradient(circle at 25% 20%, rgba(251, 191, 36, 0.18), transparent 55%),
+        radial-gradient(circle at 80% 85%, rgba(251, 113, 133, 0.12), transparent 55%),
+        linear-gradient(135deg, #161321 0%, #0d1426 100%);
+    }
+
+    .smart-fallback.theme-violet {
+      background:
+        radial-gradient(circle at 20% 25%, rgba(167, 139, 250, 0.2), transparent 55%),
+        radial-gradient(circle at 80% 75%, rgba(56, 189, 248, 0.15), transparent 55%),
+        linear-gradient(135deg, #121029 0%, #0a1224 100%);
+    }
+
+    .sf-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      display: grid;
+      place-items: center;
+      margin-bottom: 0.6rem;
+      color: var(--cyan);
+      font-size: 1.25rem;
+    }
+
+    .sf-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #e2e8f0;
+      margin-bottom: 0.2rem;
+    }
+
+    .sf-path {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      color: #94a3b8;
+      background: rgba(2, 6, 23, 0.55);
+      padding: 0.18rem 0.45rem;
+      border-radius: 5px;
+      border: 1px solid rgba(148, 163, 184, 0.16);
+    }
+
+    /* PROJECTS GRID */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.4rem;
+    }
+
+    .project-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-glow);
+    }
+
+    .project-card:hover .smart-img img { transform: scale(1.05); }
+
+    .project-banner {
+      position: relative;
+      height: 210px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+      cursor: pointer;
+    }
+
+    .banner-overlay-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      z-index: 4;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 0.28rem 0.65rem;
+      border-radius: 999px;
+      background: rgba(5, 8, 17, 0.85);
+      backdrop-filter: blur(8px);
+      color: var(--cyan);
+      border: 1px solid rgba(34, 211, 238, 0.35);
+    }
+
+    .banner-date-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 4;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      padding: 0.28rem 0.6rem;
+      border-radius: 999px;
+      background: rgba(5, 8, 17, 0.82);
+      color: #cbd5e1;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+    }
+
+    .project-body {
+      padding: 1.35rem 1.45rem 1.45rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .project-body h3 {
+      font-size: 1.18rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      line-height: 1.3;
+    }
+
+    .project-body p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+      flex: 1;
+    }
+
+    .value-note {
+      font-size: 0.76rem;
+      color: var(--emerald);
+      background: var(--emerald-soft);
+      border: 1px solid rgba(52, 211, 153, 0.22);
+      padding: 0.32rem 0.65rem;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.38rem;
+      width: fit-content;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .tag {
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      padding: 0.23rem 0.56rem;
+      border-radius: 6px;
+      background: rgba(148, 163, 184, 0.08);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      color: #cbd5e1;
+    }
+
+    .project-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 0.95rem;
+      border-top: 1px solid rgba(148, 163, 184, 0.1);
+    }
+
+    .doc-count {
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      color: var(--text-dim);
+    }
+
+    /* EXPERIENCE TIMELINE (With Embedded Photo Documentation Strips!) */
+    .exp-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.35rem;
+    }
+
+    .exp-card {
+      position: relative;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--cyan);
+      border-radius: var(--radius);
+      padding: 1.6rem;
+      transition: border-color 0.25s ease;
+    }
+
+    .exp-card:hover { border-color: var(--border-strong); border-left-color: var(--cyan); }
+
+    .exp-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.75rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .exp-title { font-size: 1.15rem; font-weight: 700; color: var(--text); }
+    .exp-org { font-size: 0.92rem; color: var(--cyan); font-weight: 500; margin-top: 0.15rem; }
+    .exp-loc { font-size: 0.8rem; color: var(--text-dim); margin-top: 0.1rem; }
+
+    .exp-date-pill {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--violet);
+      background: var(--violet-soft);
+      border: 1px solid rgba(167, 139, 250, 0.28);
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .exp-bullets {
+      padding-left: 1.25rem;
+      color: #cbd5e1;
+      font-size: 0.91rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .exp-bullets li { margin-bottom: 0.42rem; }
+    .exp-bullets strong { color: #f8fafc; font-weight: 600; }
+
+    .doc-strip-label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.55rem;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .doc-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.7rem;
+    }
+
+    .doc-thumb {
+      height: 112px;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .doc-thumb:hover {
+      transform: translateY(-2px);
+      border-color: var(--cyan);
+    }
+
+    .doc-thumb:hover .smart-img img { transform: scale(1.06); }
+
+    .doc-thumb-cap {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 4;
+      background: linear-gradient(transparent, rgba(5, 8, 17, 0.92));
+      padding: 1.1rem 0.55rem 0.42rem;
+      font-size: 0.68rem;
+      color: #e2e8f0;
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* DEDICATED GALLERY */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+    }
+
+    .gallery-item {
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      cursor: pointer;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .gallery-item:hover { transform: translateY(-4px); border-color: var(--cyan); }
+    .gallery-item:hover .smart-img img { transform: scale(1.06); }
+
+    .gallery-media { height: 175px; position: relative; }
+
+    .gallery-meta {
+      padding: 0.85rem 0.95rem;
+    }
+
+    .gallery-cat {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      color: var(--cyan);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .gallery-title {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-top: 0.18rem;
+      line-height: 1.3;
+    }
+
+    .gallery-date {
+      font-size: 0.72rem;
+      color: var(--text-dim);
+      margin-top: 0.15rem;
+    }
+
+    /* AWARDS GRID (All 12!) */
+    .awards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+
+    .award-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .award-card:hover { transform: translateY(-3px); border-color: var(--border-strong); }
+
+    .award-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.7rem;
+    }
+
+    .rank-badge {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 0.25rem 0.6rem;
+      border-radius: 6px;
+      letter-spacing: 0.04em;
+    }
+    .rank-gold { background: var(--amber-soft); color: var(--amber); border: 1px solid rgba(251, 191, 36, 0.35); }
+    .rank-silver { background: var(--cyan-soft); color: var(--cyan); border: 1px solid rgba(34, 211, 238, 0.32); }
+    .rank-finalist { background: var(--violet-soft); color: var(--violet); border: 1px solid rgba(167, 139, 250, 0.32); }
+
+    .award-year { font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-dim); }
+    .award-card h3 { font-size: 0.96rem; font-weight: 700; line-height: 1.35; margin-bottom: 0.3rem; }
+    .award-org { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.55rem; }
+    .award-id { font-family: var(--font-mono); font-size: 0.66rem; color: var(--text-dim); margin-bottom: 0.75rem; word-break: break-all; }
+
+    .proof-btn {
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      color: var(--cyan);
+      background: rgba(34, 211, 238, 0.07);
+      border: 1px solid rgba(34, 211, 238, 0.22);
+      border-radius: 8px;
+      padding: 0.42rem 0.7rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      transition: all 0.2s;
+      width: 100%;
+    }
+    .proof-btn:hover { background: rgba(34, 211, 238, 0.16); border-color: var(--cyan); }
+
+    /* CERTIFICATIONS GRID (All 9!) */
+    .certs-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+
+    .cert-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .cert-card:hover { transform: translateY(-3px); border-color: var(--border-strong); }
+
+    .provider-pill {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      font-weight: 700;
+      padding: 0.24rem 0.58rem;
+      border-radius: 6px;
+      margin-bottom: 0.65rem;
+    }
+    .prov-cisco { background: rgba(56, 189, 248, 0.14); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); }
+    .prov-dicoding { background: rgba(52, 211, 153, 0.14); color: #34d399; border: 1px solid rgba(52, 211, 153, 0.3); }
+    .prov-mos { background: rgba(167, 139, 250, 0.14); color: #c4b5fd; border: 1px solid rgba(167, 139, 250, 0.3); }
+
+    .cert-card h3 { font-size: 0.96rem; font-weight: 700; line-height: 1.35; margin-bottom: 0.35rem; }
+    .cert-desc { font-size: 0.81rem; color: var(--text-muted); margin-bottom: 0.7rem; }
+    .cert-meta { font-family: var(--font-mono); font-size: 0.68rem; color: var(--text-dim); margin-bottom: 0.85rem; }
+
+    /* SKILLS GRID */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.15rem;
+    }
+
+    .skill-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.4rem;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .skill-card:hover { border-color: var(--border-strong); transform: translateY(-2px); }
+
+    .skill-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--cyan-soft);
+      color: var(--cyan);
+      display: grid;
+      place-items: center;
+      font-size: 1.1rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .skill-card h3 { font-size: 1.02rem; font-weight: 700; margin-bottom: 0.35rem; }
+    .skill-card p { font-size: 0.84rem; color: var(--text-muted); margin-bottom: 0.9rem; }
+
+    /* CONTACT SECTION (Garry Audie Pre-filled WA Builder!) */
+    .contact-card {
+      background:
+        radial-gradient(circle at 15% 15%, rgba(34, 211, 238, 0.14), transparent 50%),
+        radial-gradient(circle at 85% 85%, rgba(167, 139, 250, 0.14), transparent 50%),
+        rgba(11, 17, 32, 0.92);
+      border: 1px solid var(--border-strong);
+      border-radius: 22px;
+      padding: 3rem 2rem;
+      text-align: center;
+    }
+
+    .contact-card h2 { font-size: clamp(1.75rem, 3.5vw, 2.4rem); font-weight: 800; margin-bottom: 0.65rem; }
+    .contact-card > p { color: var(--text-muted); max-width: 580px; margin: 0 auto 1.75rem; font-size: 0.96rem; }
+
+    .topic-pills {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .topic-pill {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      background: rgba(15, 23, 42, 0.7);
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .topic-pill.active, .topic-pill:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+      background: rgba(34, 211, 238, 0.12);
+    }
+
+    .wa-preview {
+      max-width: 560px;
+      margin: 0 auto 1.6rem;
+      text-align: left;
+      background: rgba(5, 8, 17, 0.75);
+      border: 1px solid rgba(34, 211, 238, 0.2);
+      border-radius: 12px;
+      padding: 0.85rem 1rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: #cbd5e1;
+    }
+    .wa-preview span.label { color: var(--emerald); display: block; font-size: 0.68rem; margin-bottom: 0.25rem; }
+
+    .contact-actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid rgba(148, 163, 184, 0.1);
+      padding: 2.2rem 1.5rem;
+      text-align: center;
+      color: var(--text-dim);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+    }
+    footer a { color: var(--cyan); text-decoration: none; }
+
+    /* Floating WA Button */
+    .fab-wa {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 50;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.1rem;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.85rem;
+      text-decoration: none;
+      box-shadow: 0 12px 30px -6px rgba(16, 185, 129, 0.65);
+      transition: transform 0.2s;
+    }
+    .fab-wa:hover { transform: translateY(-3px) scale(1.03); }
+
+    /* MODALS (Case Study & Lightbox) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(2, 6, 23, 0.88);
+      backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .modal-backdrop.open { display: flex; opacity: 1; }
+
+    .modal-panel {
+      width: 100%;
+      max-width: 820px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: #0b1120;
+      border: 1px solid var(--border-strong);
+      border-radius: 20px;
+      padding: 1.8rem;
+      position: relative;
+      box-shadow: 0 35px 80px -20px rgba(0, 0, 0, 0.85);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      background: rgba(15, 23, 42, 0.9);
+      color: var(--text);
+      font-size: 1.25rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+    .modal-close:hover { border-color: var(--cyan); color: var(--cyan); }
+
+    .modal-case-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+      margin: 1.25rem 0;
+    }
+
+    .modal-case-shot {
+      height: 135px;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      cursor: pointer;
+    }
+
+    .lightbox-box {
+      max-width: 880px;
+      width: 100%;
+      background: #0b1120;
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .lightbox-stage {
+      height: min(62vh, 480px);
+      position: relative;
+      background: #050811;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lightbox-stage img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      position: relative;
+      z-index: 2;
+    }
+
+    .lightbox-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 5;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(5, 8, 17, 0.78);
+      color: #fff;
+      font-size: 1.15rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+    .lightbox-nav:hover { border-color: var(--cyan); color: var(--cyan); }
+    .lightbox-nav.prev { left: 14px; }
+    .lightbox-nav.next { right: 14px; }
+
+    .lightbox-footer {
+      padding: 1rem 1.4rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      border-top: 1px solid rgba(148, 163, 184, 0.12);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 84px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #0f172a;
+      color: var(--emerald);
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      padding: 0.6rem 1.1rem;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 200;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    .hidden { display: none !important; }
+
+    /* Responsive */
+    @media (max-width: 980px) {
+      .hero { grid-template-columns: 1fr; text-align: left; padding-top: 3rem; }
+      .hero-visual { order: -1; }
+      .portrait-shell { max-width: 300px; }
+      .float-badge.top-left { left: -8px; top: 12px; }
+      .float-badge.bottom-right { right: -8px; bottom: 16px; }
+      .awards-grid, .certs-grid, .skills-grid { grid-template-columns: repeat(2, 1fr); }
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+      .doc-strip { grid-template-columns: repeat(2, 1fr); }
+      nav ul { display: none; }
+      .hamburger { display: block; }
+    }
+
+    @media (max-width: 640px) {
+      .projects-grid, .awards-grid, .certs-grid, .skills-grid, .gallery-grid, .modal-case-grid { grid-template-columns: 1fr; }
+      .stats-strip { grid-template-columns: repeat(2, 1fr); }
+      .contact-card { padding: 2rem 1.25rem; }
+      .fab-wa span.fab-text { display: none; }
+      .fab-wa { padding: 0.85rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .float-badge, .pulse-dot { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-top"></div>
+  <div class="spotlight" id="spotlight"></div>
+
+  <!-- Navbar -->
+  <header>
+    <div class="nav-inner">
+      <a href="#home" class="brand">
+        <span class="brand-mark">YB</span>
+        <span>yoan<span class="accent">.dev</span></span>
+      </a>
+      <nav>
+        <ul>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#gallery">Dokumentasi</a></li>
+          <li><a href="#awards">Prestasi</a></li>
+          <li><a href="#certs">Sertifikasi</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#contact" class="nav-cta">Hubungi Saya</a></li>
+        </ul>
+      </nav>
+      <button class="hamburger" id="hamburgerBtn" aria-label="Buka menu">☰</button>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#gallery">Dokumentasi</a>
+      <a href="#awards">Prestasi</a>
+      <a href="#certs">Sertifikasi</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Hubungi Saya</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+      <div class="reveal visible">
+        <div class="status-pill">
+          <span class="pulse-dot"></span>
+          <span>Available for Tech Projects & Collaboration</span>
+        </div>
+        <div class="hero-eyebrow">Hi! I am</div>
+        <h1><span class="gradient-text">Yoan Bunayya</span></h1>
+        <div class="hero-headline">
+          Networking & AIoT Enthusiast · Ketua UP TKJ SMKN 3 Kota Bekasi · Ex-IT Intern Korps Sabhara Baharkam Polri · Ex-Trikara Karate Captain
+        </div>
+        <p class="hero-desc">
+          Pelajar Teknik Komputer dan Jaringan yang membangun solusi jaringan, keamanan siber, dan sistem AIoT praktis. Menggabungkan kemampuan teknis lapangan dari pengalaman PKL 6 bulan di lingkungan Polri dengan rekam jejak prestasi akademik nasional, olahraga karate, serta public speaking.
+        </p>
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-primary">Lihat Proyek & Dokumentasi ↓</a>
+          <a href="#gallery" class="btn btn-secondary">Galeri Foto</a>
+          <a href="#contact" class="btn btn-secondary">Kontak WA</a>
+        </div>
+        <div class="stats-strip">
+          <div class="stat-item">
+            <div class="stat-num">12<span>+</span></div>
+            <div class="stat-label">Penghargaan & Medali</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">9</div>
+            <div class="stat-label">Sertifikasi Resmi</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">6<span> Bln</span></div>
+            <div class="stat-label">PKL Baharkam Polri</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">4</div>
+            <div class="stat-label">Proyek Unggulan</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual reveal visible">
+        <div class="float-badge top-left">
+          <div class="float-icon">🛰</div>
+          <div>
+            <strong>Cisco CCNA (2025)</strong>
+            <span>Network & Security</span>
+          </div>
+        </div>
+
+        <div class="portrait-shell">
+          <div class="portrait-inner">
+            <div class="portrait-fallback">
+              <div class="avatar-ring">YB</div>
+              <h3>Yoan Bunayya</h3>
+              <span style="font-size:0.8rem; color:var(--cyan);">Kota Bekasi, Jawa Barat</span>
+              <p>Taruh foto di: assets/profile.jpg</p>
+            </div>
+            <img src="assets/profile.jpg" alt="Foto Profil Yoan Bunayya" onerror="this.style.display='none'" />
+          </div>
+        </div>
+
+        <div class="float-badge bottom-right">
+          <div class="float-icon gold">🥇</div>
+          <div>
+            <strong>3× Gold Medal</strong>
+            <span>UI · Unpad · IPB (2026)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 // SELECTED PROJECTS -->
+    <section id="projects" class="reveal">
+      <div class="section-head">
+        <div>
+          <div class="section-tag">01 // Selected Projects</div>
+          <h2>Proyek & Case Studies</h2>
+          <p class="section-sub">Klik kartu atau tombol <strong>Case Study</strong> untuk melihat arsitektur, hasil kerja, serta slot dokumentasi screenshot proyek.</p>
+        </div>
+      </div>
+
+      <div class="filter-bar" id="projFilters">
+        <button class="filter-btn active" data-filter="all">Semua (4)</button>
+        <button class="filter-btn" data-filter="aiot">AIoT & Hardware</button>
+        <button class="filter-btn" data-filter="network">Networking & Lab</button>
+        <button class="filter-btn" data-filter="web">Web & Portal</button>
+      </div>
+
+      <div class="projects-grid" id="projectsGrid"></div>
+    </section>
+
+    <!-- 02 // EXPERIENCE & LEADERSHIP -->
+    <section id="experience" class="reveal">
+      <div class="section-head">
+        <div>
+          <div class="section-tag">02 // Experience & Leadership</div>
+          <h2>Pengalaman & Peran Aktif</h2>
+          <p class="section-sub">Diurutkan dari yang terbaru, lengkap dengan seluruh poin pengalaman CV dan strip foto dokumentasi yang dapat diperbesar.</p>
+        </div>
+      </div>
+
+      <div class="exp-list" id="expList"></div>
+    </section>
+
+    <!-- 03 // DOCUMENTATION GALLERY -->
+    <section id="gallery" class="reveal">
+      <div class="section-head">
+        <div>
+          <div class="section-tag">03 // Visual Archive</div>
+          <h2>Dokumentasi & Galeri Kegiatan</h2>
+          <p class="section-sub">Arsip visual dari kegiatan PKL Polri, lab jaringan, AIoT, kompetisi karate, LCC, dan public speaking. Klik foto mana saja untuk tampilan layar penuh.</p>
+        </div>
+      </div>
+
+      <div class="filter-bar" id="galleryFilters">
+        <button class="filter-btn active" data-filter="all">Semua (12)</button>
+        <button class="filter-btn" data-filter="PKL Polri">PKL Polri</button>
+        <button class="filter-btn" data-filter="Proyek & Lab">Proyek & Lab</button>
+        <button class="filter-btn" data-filter="Karate">Karate</button>
+        <button class="filter-btn" data-filter="Kompetisi & Stage">Kompetisi & Stage</button>
+      </div>
+
+      <div class="gallery-grid" id="galleryGrid"></div>
+    </section>
+
+    <!-- 04 // AWARDS & ACHIEVEMENTS -->
+    <section id="awards" class="reveal">
+      <div class="section-head">
+        <div>
+          <div class="section-tag">04 // Recognition</div>
+          <h2>Prestasi & Penghargaan (12)</h2>
+          <p class="section-sub">Seluruh pencapaian akademik, jaringan, olahraga karate, dan public speaking dari CV Maret 2026 serta update terbaru akhir 2026.</p>
+        </div>
+      </div>
+
+      <div class="filter-bar" id="awardFilters">
+        <button class="filter-btn active" data-filter="all">Semua (12)</button>
+        <button class="filter-btn" data-filter="akademik">Akademik & Olimpiade</button>
+        <button class="filter-btn" data-filter="jaringan">Jaringan</button>
+        <button class="filter-btn" data-filter="karate">Karate</button>
+        <button class="filter-btn" data-filter="speaking">Public Speaking</button>
+      </div>
+
+      <div class="awards-grid" id="awardsGrid"></div>
+    </section>
+
+    <!-- 05 // CERTIFICATIONS & LICENSES -->
+    <section id="certs" class="reveal">
+      <div class="section-head">
+        <div>
+          <div class="section-tag">05 // Credentials & Licenses</div>
+          <h2>Sertifikasi Resmi (9)</h2>
+          <p class="section-sub">Kredensial terverifikasi dari Cisco Networking Academy, Dicoding Indonesia, dan Microsoft Office Specialist (Jogja College).</p>
+        </div>
+        <a href="https://www.linkedin.com/in/yoan-bunayya-52187331b/details/certifications/" target="_blank" class="btn btn-secondary btn-sm">Verifikasi di LinkedIn ↗</a>
+      </div>
+
+      <div class="certs-grid" id="certsGrid"></div>
+    </section>
+
+    <!-- 06 // SKILLS & TOOLKIT -->
+    <section id="skills" class="reveal">
+      <div class="section-head">
+        <div>
+          <div class="section-tag">06 // Capabilities</div>
+          <h2>Keahlian Teknis & Soft Skills</h2>
+          <p class="section-sub">Daftar lengkap kompetensi jaringan, keamanan, IT support, tools kreatif/produksi, hingga kemampuan komunikasi.</p>
+        </div>
+      </div>
+
+      <div class="skills-grid">
+        <div class="skill-card">
+          <div class="skill-icon">🌐</div>
+          <h3>Networking</h3>
+          <p>Konfigurasi jaringan dasar–menengah, addressing, dan pemecahan masalah lapangan.</p>
+          <div class="tags">
+            <span class="tag">TCP/IP</span>
+            <span class="tag">Subnetting</span>
+            <span class="tag">Cisco Packet Tracer</span>
+            <span class="tag">Router & Switch</span>
+            <span class="tag">MikroTik</span>
+            <span class="tag">Crimping</span>
+            <span class="tag">Troubleshooting</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-icon">🛡</div>
+          <h3>Cyber Security</h3>
+          <p>Fundamental keamanan jaringan, hardening dasar, dan pengoperasian lingkungan Linux.</p>
+          <div class="tags">
+            <span class="tag">Security Fundamentals</span>
+            <span class="tag">Network Security</span>
+            <span class="tag">Linux CLI</span>
+            <span class="tag">Debian / Kali</span>
+            <span class="tag">Virtual Labs</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-icon">🧰</div>
+          <h3>IT Support & Hardware</h3>
+          <p>Perawatan PC/laptop, instalasi sistem operasi, perangkat kantor, serta prototipe AIoT.</p>
+          <div class="tags">
+            <span class="tag">PC Troubleshooting</span>
+            <span class="tag">OS Installation</span>
+            <span class="tag">Hardware Maintenance</span>
+            <span class="tag">ESP32 / Sensor</span>
+            <span class="tag">File Recovery</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-icon">💻</div>
+          <h3>Coding & AI-Assisted</h3>
+          <p>Pengembangan web statis/CMS dan otomasi sederhana dengan bantuan AI sebagai instruktur.</p>
+          <div class="tags">
+            <span class="tag">HTML / CSS</span>
+            <span class="tag">Python Dasar</span>
+            <span class="tag">OpenCV</span>
+            <span class="tag">WordPress</span>
+            <span class="tag">Scripting & Bot</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-icon">🎬</div>
+          <h3>Tools & Creative</h3>
+          <p>Perangkat produktivitas perkantoran, kode, hingga desain & penyuntingan video.</p>
+          <div class="tags">
+            <span class="tag">Microsoft Office (89–92)</span>
+            <span class="tag">VS Code</span>
+            <span class="tag">Premiere Pro</span>
+            <span class="tag">Photoshop</span>
+            <span class="tag">Canva</span>
+            <span class="tag">CapCut</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-icon">🎤</div>
+          <h3>Soft Skills</h3>
+          <p>Pengalaman panggung sebagai MC, instruktur sebaya, dan kapten tim kompetisi.</p>
+          <div class="tags">
+            <span class="tag">Public Speaking</span>
+            <span class="tag">Analytical & Research</span>
+            <span class="tag">Logical Thinking</span>
+            <span class="tag">Competitive Mindset</span>
+            <span class="tag">Team Player</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 // CONTACT SECTION -->
+    <section id="contact" class="reveal">
+      <div class="contact-card">
+        <div class="section-tag">07 // Get In Touch</div>
+        <h2>Punya Proyek atau Mau Kolaborasi?</h2>
+        <p>Pilih topik pesan di bawah untuk membuat pesan WhatsApp otomatis (dengan tag <code>[Web]</code> agar mudah terlacak), atau hubungi langsung lewat Email, LinkedIn, dan GitHub.</p>
+
+        <div class="topic-pills" id="topicPills">
+          <button class="topic-pill active" data-msg="[Web] Halo Yoan, saya lihat portofolio kamu dan tertarik diskusi seputar proyek jaringan / IT support.">Jaringan & IT Support</button>
+          <button class="topic-pill" data-msg="[Web] Halo Yoan, boleh bahas lebih lanjut soal proyek AIoT / Smart Attendance System kamu?">Proyek AIoT</button>
+          <button class="topic-pill" data-msg="[Web] Halo Yoan, saya tertarik mengajak kolaborasi website / konten teknis.">Web & Kolaborasi</button>
+          <button class="topic-pill" data-msg="[Web] Halo Yoan, salam kenal! Saya mau ngobrol santai soal karier & pengalaman kamu.">Say Hi</button>
+        </div>
+
+        <div class="wa-preview">
+          <span class="label">Preview Pesan WhatsApp:</span>
+          <div id="waPreviewText">[Web] Halo Yoan, saya lihat portofolio kamu dan tertarik diskusi seputar proyek jaringan / IT support.</div>
+        </div>
+
+        <div class="contact-actions">
+          <a id="waMainBtn" href="https://wa.me/6285714731080?text=%5BWeb%5D%20Halo%20Yoan%2C%20saya%20lihat%20portofolio%20kamu%20dan%20tertarik%20diskusi%20seputar%20proyek%20jaringan%20%2F%20IT%20support." target="_blank" class="btn btn-primary">Chat WhatsApp (0857-1473-1080)</a>
+          <button type="button" class="btn btn-secondary" id="copyEmailBtn">Salin Email</button>
+          <a href="https://www.linkedin.com/in/yoan-bunayya-52187331b/" target="_blank" class="btn btn-secondary">LinkedIn ↗</a>
+          <a href="https://github.com/yoanbunayyadimari" target="_blank" class="btn btn-secondary">GitHub ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Yoan Bunayya · Built for <a href="https://yoanbunayyadimari.github.io" target="_blank">yoanbunayyadimari.github.io</a> · Kota Bekasi, Jawa Barat</p>
+  </footer>
+
+  <a class="fab-wa" id="fabWa" href="https://wa.me/6285714731080?text=%5BWeb%5D%20Halo%20Yoan%2C%20saya%20melihat%20website%20portofolio%20kamu." target="_blank" aria-label="Chat WhatsApp">
+    <span>💬</span><span class="fab-text">Chat WA</span>
+  </a>
+
+  <!-- CASE STUDY MODAL -->
+  <div class="modal-backdrop" id="caseModal" role="dialog" aria-modal="true">
+    <div class="modal-panel">
+      <button class="modal-close" id="closeCaseModal" aria-label="Tutup">&times;</button>
+      <div id="caseModalContent"></div>
+    </div>
+  </div>
+
+  <!-- LIGHTBOX MODAL -->
+  <div class="modal-backdrop" id="lightboxModal" role="dialog" aria-modal="true">
+    <div class="lightbox-box">
+      <button class="modal-close" id="closeLightbox" aria-label="Tutup" style="z-index:10;">&times;</button>
+      <button class="lightbox-nav prev" id="lbPrev" aria-label="Sebelumnya">‹</button>
+      <button class="lightbox-nav next" id="lbNext" aria-label="Berikutnya">›</button>
+      <div class="lightbox-stage" id="lbStage"></div>
+      <div class="lightbox-footer">
+        <div>
+          <strong id="lbTitle" style="display:block; font-size:0.98rem;"></strong>
+          <span id="lbSub" style="font-size:0.8rem; color:var(--text-muted);"></span>
+        </div>
+        <div style="font-family:var(--font-mono); font-size:0.74rem; color:var(--cyan);" id="lbPathHint"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Email disalin: yoanbunayya@gmail.com</div>
+
+  <script>
+    // =========================================================================
+    // DATA KONFIGURASI — GANTI / TAMBAH FILE FOTO DI FOLDER assets/ SAJA!
+    // =========================================================================
+
+    const PROJECTS = [
+      {
+        id: 'aiot',
+        category: 'aiot',
+        badge: 'AIoT & Automation',
+        date: 'Nov 2026',
+        title: 'AIoT Smart Attendance System',
+        short: 'Sistem absensi pintar berbasis pengenalan wajah & sensor jarak HC-SR04 yang terhubung otomatis ke Google Sheets (Webhook) dan notifikasi Telegram Bot.',
+        value: 'Siap diterapkan untuk absensi sekolah, lab, atau UMKM',
+        tags: ['ESP32 DevKit V1', 'HC-SR04', 'LCD 16×2 I2C', 'OpenCV', 'Python', 'Telegram Bot'],
+        banner: { src: 'assets/proj-aiot-1.jpg', icon: '🤖', title: 'AIoT Smart Attendance', theme: 'theme-emerald' },
+        overview: 'Prototipe sistem absensi otomatis Kelompok 3 yang memadukan hardware mikrokontroler ESP32 dan computer vision berbasis Python. Saat seseorang terdeteksi dalam jarak dekat oleh sensor ultrasonik, kamera melakukan verifikasi wajah lalu mengirim log waktu otomatis ke spreadsheet serta pesan instan ke Telegram.',
+        highlights: [
+          'Integrasi serial antara Python OpenCV / face_recognition dengan ESP32 DevKit V1.',
+          'Output real-time pada LCD 16×2 I2C dan indikator Active Buzzer.',
+          'Pencatatan data otomatis melalui Google Apps Script REST API Webhook.',
+          'Notifikasi kehadiran langsung ke Telegram Bot untuk pemantauan jarak jauh.'
+        ],
+        shots: [
+          { src: 'assets/proj-aiot-1.jpg', title: 'Prototipe Hardware ESP32 & Wiring', sub: 'Rangkaian ESP32, HC-SR04, LCD I2C & Buzzer', icon: '🔌', theme: 'theme-emerald' },
+          { src: 'assets/proj-aiot-2.jpg', title: 'Log Deteksi Wajah (Python OpenCV)', sub: 'Tangkapan layar terminal & pengenalan wajah', icon: '👁', theme: '' },
+          { src: 'assets/proj-aiot-3.jpg', title: 'Integrasi Google Sheets & Telegram Bot', sub: 'Hasil log absensi real-time otomatis', icon: '📊', theme: 'theme-violet' }
+        ]
+      },
+      {
+        id: 'netlab',
+        category: 'network',
+        badge: 'Networking & Security',
+        date: '2025 – 2026',
+        title: 'Virtualized Enterprise Network & Security Labs',
+        short: 'Simulasi topologi enterprise routing/switching, manajemen bandwidth, subnetting Class A, dan lab Linux server/cybersecurity di Cisco, MikroTik CHR, GNS3 & PNETLab.',
+        value: 'Solusi desain & troubleshooting jaringan skala lab/kantor',
+        tags: ['Cisco Packet Tracer', 'MikroTik CHR', 'GNS3 / PNETLab', 'Debian', 'Kali Linux'],
+        banner: { src: 'assets/proj-netlab-1.jpg', icon: '🛰', title: 'Network & Security Labs', theme: '' },
+        overview: 'Kumpulan lab virtualisasi untuk mengasah konfigurasi routing, switching, manajemen user/bandwidth, serta pengujian keamanan jaringan dasar tanpa ketergantungan pada perangkat keras tunggal.',
+        highlights: [
+          'Konfigurasi router & switch Cisco IOS, IP addressing, serta subnetting kustom.',
+          'Simulasi MikroTik RouterOS CHR untuk manajemen bandwidth & firewall dasar.',
+          'Administrasi server Debian 12/13, Ubuntu Server, dan eksplorasi keamanan Kali Linux.',
+          'Rancangan topologi terstruktur menggunakan VirtualBox, VMware, GNS3 & PNETLab.'
+        ],
+        shots: [
+          { src: 'assets/proj-netlab-1.jpg', title: 'Topologi GNS3 / Packet Tracer', sub: 'Desain subnetting & routing multi-segmen', icon: '🗺', theme: '' },
+          { src: 'assets/proj-netlab-2.jpg', title: 'Konfigurasi CLI MikroTik & Cisco', sub: 'Implementasi rule, IP pool & bandwidth limit', icon: '⌨', theme: 'theme-violet' },
+          { src: 'assets/proj-netlab-3.jpg', title: 'Lab Linux Server & Security', sub: 'Pengujian konektivitas & monitoring jaringan', icon: '🛡', theme: 'theme-emerald' }
+        ]
+      },
+      {
+        id: 'lab8',
+        category: 'network',
+        badge: 'Infrastructure Audit',
+        date: 'Agu – Sep 2026',
+        title: 'Observasi Infrastruktur Lab 8 & Layout 3D',
+        short: 'Laporan observasi teknis infrastruktur jaringan Lab 8 SMKN 3 Kota Bekasi lengkap dengan dokumentasi fisik perangkat serta perencanaan tata letak 3D.',
+        value: 'Dokumentasi teknis siap pakai untuk revitalisasi lab',
+        tags: ['Network Audit', '3D Layout Plan', 'Hardware Inventory', 'Documentation'],
+        banner: { src: 'assets/proj-lab8-1.jpg', icon: '📐', title: 'Lab 8 Audit & 3D Plan', theme: 'theme-violet' },
+        overview: 'Proyek kolaborasi observasi ruang praktik jaringan Lab 8 untuk memetakan jalur pengkabelan, inventarisasi perangkat aktif, identifikasi titik perbaikan, dan penyusunan model tata letak 3D sebagai referensi peningkatan kualitas lab.',
+        highlights: [
+          'Pemetaan posisi rack, perangkat router/switch, workstation, dan jalur kabel LAN.',
+          'Penyusunan laporan observasi sistematis bersama rekan tim TKJ.',
+          'Visualisasi desain tata letak 3D untuk mempermudah evaluasi ergonomis & teknis.',
+          'Rekomendasi pemeliharaan preventif dan perapian manajemen kabel.'
+        ],
+        shots: [
+          { src: 'assets/proj-lab8-1.jpg', title: 'Desain Layout 3D Lab 8', sub: 'Visualisasi posisi meja, rack & jalur jaringan', icon: '📐', theme: 'theme-violet' },
+          { src: 'assets/proj-lab8-2.jpg', title: 'Dokumentasi Observasi Fisik', sub: 'Pengecekan kabel, switch & workstation', icon: '🔍', theme: '' },
+          { src: 'assets/proj-lab8-3.jpg', title: 'Laporan Teknis Observasi', sub: 'Rangkuman inventaris & rekomendasi', icon: '📄', theme: 'theme-amber' }
+        ]
+      },
+      {
+        id: 'webportal',
+        category: 'web',
+        badge: 'Web & CMS Portal',
+        date: 'Okt – Des 2026',
+        title: 'Web Portal "Yoan Cybernetic Institute" & Forum phpBB',
+        short: 'Pengembangan portal sekolah bergaya dark-mode cyber-tech berbasis WordPress, katalog WooCommerce, serta forum komunitas phpBB pada environment XAMPP/Laragon.',
+        value: 'Cocok untuk jasa pembuatan web profil & portal organisasi',
+        tags: ['WordPress', 'WooCommerce', 'phpBB', 'XAMPP / Laragon', 'UI Cyber-Tech'],
+        banner: { src: 'assets/proj-web-1.jpg', icon: '🌐', title: 'Cybernetic Web Portal', theme: 'theme-amber' },
+        overview: 'Pembangunan ekosistem web lokal yang mencakup portal informasi modern dengan navigasi terstruktur, halaman fasilitas/galeri/agenda, prototipe e-commerce berbasis WooCommerce, dan forum diskusi berbasis phpBB.',
+        highlights: [
+          'Kustomisasi penuh identitas portal, struktur menu navigasi, dan konten editorial.',
+          'Implementasi desain visual bergaya cyber-tech/minimalis yang responsif.',
+          'Eksperimen katalog toko online & manajemen produk dengan WooCommerce.',
+          'Instalasi serta konfigurasi kategori diskusi dan hak akses pada forum phpBB.'
+        ],
+        shots: [
+          { src: 'assets/proj-web-1.jpg', title: 'Homepage Yoan Cybernetic Institute', sub: 'Tampilan beranda portal berbasis WordPress', icon: '🖥', theme: 'theme-amber' },
+          { src: 'assets/proj-web-2.jpg', title: 'Struktur Halaman & Galeri Portal', sub: 'Navigasi fasilitas, berita & agenda', icon: '🗂', theme: 'theme-violet' },
+          { src: 'assets/proj-web-3.jpg', title: 'Forum Komunitas phpBB', sub: 'Konfigurasi topik diskusi lokal', icon: '💬', theme: '' }
+        ]
+      }
+    ];
+
+    const EXPERIENCES = [
+      {
+        title: 'Ketua Unit Produksi (UP) TKJ',
+        org: 'SMKN 3 Kota Bekasi',
+        loc: 'Kota Bekasi, Jawa Barat',
+        date: 'Jul 2026 – Sekarang (2026/2027)',
+        bullets: [
+          'Memimpin operasional, pembagian tugas, dan koordinasi layanan teknis pada Unit Produksi Teknik Komputer dan Jaringan.',
+          'Mengelola kolaborasi tim dalam pekerjaan instalasi jaringan, perawatan perangkat, serta kebutuhan teknis acara sekolah.',
+          'Menjaga standar dokumentasi pekerjaan dan kualitas layanan hingga akhir masa jabatan periode 2026/2027.'
+        ],
+        docs: [
+          { src: 'assets/exp-uptkj-1.jpg', cap: 'Kegiatan Tim UP TKJ', icon: '👥', theme: '' },
+          { src: 'assets/exp-uptkj-2.jpg', cap: 'Layanan Teknis & Lab', icon: '🔧', theme: 'theme-emerald' },
+          { src: 'assets/exp-uptkj-3.jpg', cap: 'Pelantikan / Koordinasi', icon: '📋', theme: 'theme-violet' },
+          { src: 'assets/exp-uptkj-4.jpg', cap: 'Dokumentasi Ruang TKJ', icon: '🏫', theme: 'theme-amber' }
+        ]
+      },
+      {
+        title: 'Freelance IT Support, Web & POS Setup',
+        org: 'Layanan Mandiri / Proyek Kolaborasi',
+        loc: 'Bekasi & Jabodetabek',
+        date: '2026',
+        bullets: [
+          'Instalasi sistem operasi (Windows 10), driver, troubleshooting PC/laptop, dan konfigurasi awal perangkat kerja.',
+          'Setup aplikasi kasir digital (Point of Sale / Kasir Pintar), input katalog, dan pengujian operasional harian.',
+          'Pembuatan materi desain grafis serta dukungan konten visual promosi untuk kebutuhan usaha kecil.'
+        ],
+        docs: [
+          { src: 'assets/exp-it-1.jpg', cap: 'Instalasi OS & Setup PC', icon: '💻', theme: '' },
+          { src: 'assets/exp-it-2.jpg', cap: 'Konfigurasi Sistem POS', icon: '🧾', theme: 'theme-emerald' },
+          { src: 'assets/exp-it-3.jpg', cap: 'Troubleshooting Hardware', icon: '🛠', theme: 'theme-amber' }
+        ]
+      },
+      {
+        title: 'Praktik Kerja Lapangan (PKL) — IT Support & Administrasi',
+        org: 'Ditpolsatwa, Korps Sabhara Baharkam Polri',
+        loc: 'Kelapa Dua, Cimanggis, Kota Depok',
+        date: 'Agu 2025 – Jan 2026 (6 Bulan)',
+        bullets: [
+          '<strong>Dokumen Resmi:</strong> Membuat dan merekap sprint tugas, surat cuti/izin, data personel, serta SIPP.',
+          '<strong>Administrasi & Surat Menyurat:</strong> Update data agama, suami/istri, e-mental, stok obat, serta input data 10 besar Polda.',
+          '<strong>Dukungan Teknis IT Dasar:</strong> Troubleshooting laptop/PC, file corrupt, monitoring kabel, scan printer, jaringan dasar (pembagian bandwidth, penggantian password rutin), setting presentasi & audio auditorium, serta finishing editing video di Adobe Premiere Pro.',
+          '<strong>Pemetaan Proyek:</strong> Perhitungan skala peta proyek pembangunan mako (pengukuran panjang jalan dalam meter dan penyusunan data teknis di Adobe Photoshop).',
+          '<strong>Eksplorasi Perangkat Medis:</strong> Mendapat pembelajaran mengenai pengoperasian software X-Ray di RS Hewan Presisi POLRI.'
+        ],
+        docs: [
+          { src: 'assets/exp-pkl-1.jpg', cap: 'Kantor Ditpolsatwa Polri', icon: '🏛', theme: 'theme-violet' },
+          { src: 'assets/exp-pkl-2.jpg', cap: 'IT Support & Jaringan', icon: '🖧', theme: '' },
+          { src: 'assets/exp-pkl-3.jpg', cap: 'Audio / Auditorium & Editing', icon: '🎬', theme: 'theme-amber' },
+          { src: 'assets/exp-pkl-4.jpg', cap: 'RS Hewan Presisi / Peta', icon: '🗺', theme: 'theme-emerald' }
+        ]
+      },
+      {
+        title: 'Ex-Captain / Mantan Ketua Ekstrakurikuler Karate Trikara',
+        org: 'Trikara SMKN 3 Kota Bekasi · Inkado Kota Bekasi',
+        loc: 'Kota Bekasi, Jawa Barat',
+        date: '2024 – Sep 2026',
+        bullets: [
+          'Memimpin koordinasi anggota, jadwal latihan rutin, dan persiapan mental bertanding tim karate sekolah.',
+          'Aktif mewakili kontingen pada berbagai kejuaraan tingkat kota & open championship (Junior Kumite +76 Kg Putra).',
+          'Berhasil membawa pulang medali Perak (Juara 2) pada OSC Cup 2026, Piala Walikota Bekasi, dan UNJ Cup XII.'
+        ],
+        docs: [
+          { src: 'assets/exp-karate-1.jpg', cap: 'OSC Cup 2026 Podium', icon: '🥈', theme: 'theme-amber' },
+          { src: 'assets/exp-karate-2.jpg', cap: 'Pertandingan Kumite +76 Kg', icon: '🥋', theme: '' },
+          { src: 'assets/exp-karate-3.jpg', cap: 'Latihan Bersama Trikara', icon: '💪', theme: 'theme-emerald' },
+          { src: 'assets/exp-karate-4.jpg', cap: 'Koleksi Medali & Piagam', icon: '🏅', theme: 'theme-violet' }
+        ]
+      },
+      {
+        title: 'MC, Public Speaker & Peer Technical Instructor',
+        org: 'Acara Sekolah, Komunitas & Protokol Acara',
+        loc: 'Bekasi & Depok',
+        date: '2025 – 2026',
+        bullets: [
+          'Membawakan acara sebagai MC dan berperan sebagai instruktur sebaya untuk materi pengenalan TKJ/jaringan.',
+          'Bertugas sebagai floor protocol staff pada acara resmi di Convention Hall Ronatama Depok (Juni 2026).',
+          'Berlatar belakang juara stand-up comedy & pidato untuk membangun komunikasi yang komunikatif dan percaya diri.'
+        ],
+        docs: [
+          { src: 'assets/exp-stage-1.jpg', cap: 'Saat Menjadi MC / Speaker', icon: '🎙', theme: 'theme-violet' },
+          { src: 'assets/exp-stage-2.jpg', cap: 'Floor Protocol Ronatama', icon: '📋', theme: 'theme-amber' },
+          { src: 'assets/exp-stage-3.jpg', cap: 'Peer Teaching di Kelas', icon: '💡', theme: '' }
+        ]
+      }
+    ];
+
+    const GALLERY = [
+      { src: 'assets/gal-pkl-1.jpg', cat: 'PKL Polri', title: 'Dokumentasi PKL Ditpolsatwa', date: 'Agu 2025 – Jan 2026', icon: '🏛', theme: 'theme-violet' },
+      { src: 'assets/gal-pkl-2.jpg', cat: 'PKL Polri', title: 'Troubleshooting PC & Jaringan Kantor', date: 'PKL Baharkam Polri', icon: '🖧', theme: '' },
+      { src: 'assets/gal-pkl-3.jpg', cat: 'PKL Polri', title: 'Pengukuran Skala Peta Mako & Editing', date: 'Adobe Photoshop & Premiere', icon: '🗺', theme: 'theme-emerald' },
+      { src: 'assets/gal-lab-1.jpg', cat: 'Proyek & Lab', title: 'Rangkaian Hardware AIoT ESP32', date: 'Nov 2026', icon: '🤖', theme: 'theme-emerald' },
+      { src: 'assets/gal-lab-2.jpg', cat: 'Proyek & Lab', title: 'Simulasi Cisco & MikroTik Lab', date: '2025 – 2026', icon: '🛰', theme: '' },
+      { src: 'assets/gal-lab-3.jpg', cat: 'Proyek & Lab', title: 'Observasi Lab 8 SMKN 3 Kota Bekasi', date: 'Agu – Sep 2026', icon: '📐', theme: 'theme-violet' },
+      { src: 'assets/gal-karate-1.jpg', cat: 'Karate', title: 'Juara 2 OSC Cup Karate 2026', date: 'Jan 2026 · OSO Sport Center', icon: '🥈', theme: 'theme-amber' },
+      { src: 'assets/gal-karate-2.jpg', cat: 'Karate', title: 'UNJ Cup XII & Walikota Bekasi', date: 'Open Junior +76 Kg Putra', icon: '🥋', theme: '' },
+      { src: 'assets/gal-karate-3.jpg', cat: 'Karate', title: 'Tim Trikara Karate SMKN 3 Bekasi', date: '2024 – Sep 2026', icon: '🏅', theme: 'theme-emerald' },
+      { src: 'assets/gal-stage-1.jpg', cat: 'Kompetisi & Stage', title: 'Juara 1 LCC Internal SMKN 3 Bekasi', date: 'Desember 2026', icon: '🏆', theme: 'theme-amber' },
+      { src: 'assets/gal-stage-2.jpg', cat: 'Kompetisi & Stage', title: 'Stand Up Comedy & Public Speaking', date: 'Kota Bekasi & Jawa Barat', icon: '🎙', theme: 'theme-violet' },
+      { src: 'assets/gal-stage-3.jpg', cat: 'Kompetisi & Stage', title: 'Finalis Nasional Engineering Network', date: 'Kompetisi Jaringan', icon: '🌐', theme: '' }
+    ];
+
+    const AWARDS = [
+      { rank: 'JUARA 1', type: 'gold', cat: 'akademik', year: 'Des 2026', title: 'Lomba Cerdas Cermat (LCC) Internal', org: 'SMKN 3 Kota Bekasi', id: '', proof: 'assets/award-lcc-2026.jpg' },
+      { rank: 'GOLD MEDAL', type: 'gold', cat: 'akademik', year: 'Mar 2026', title: 'Kompetisi Prestasi Pelajar Indonesia (KPPI) — Bahasa Inggris', org: 'LKI × HIPOTESA IPB × Olimpiade', id: 'Tingkat SMK/SMA Nasional', proof: 'assets/award-kppi-ipb.jpg' },
+      { rank: 'GOLD MEDAL', type: 'gold', cat: 'akademik', year: 'Feb 2026', title: 'Padjadjaran Smart Education Olympiad (PSEO) — Bahasa Inggris', org: 'Universitas Padjadjaran', id: 'ID: 058/SER/PSEO/SPN/UNPAD/II/2026', proof: 'assets/award-pseo-unpad.jpg' },
+      { rank: 'GOLD MEDAL', type: 'gold', cat: 'akademik', year: 'Jan 2026', title: 'National English Olympiad HMIP FISIP UI / IYAO', org: 'Universitas Indonesia', id: 'Yoan Bunayya_Gold Medal UI_2026', proof: 'assets/award-neo-ui.jpg' },
+      { rank: 'JUARA 2', type: 'silver', cat: 'karate', year: 'Jan 2026', title: 'OSC Cup Karate Championship 2026', org: 'OSO Sport Center Grand Wisata, Bekasi', id: 'Open Junior +76 Kg Putra', proof: 'assets/award-osc-2026.jpg' },
+      { rank: 'JUARA 2', type: 'silver', cat: 'karate', year: '2025', title: 'UNJ Cup XII Karate Championship', org: 'Universitas Negeri Jakarta', id: 'Open Junior +76 Kg Putra', proof: 'assets/award-unj-xii.jpg' },
+      { rank: 'JUARA 2', type: 'silver', cat: 'karate', year: '2025', title: 'Piala Walikota Bekasi Karate Championship', org: 'Kota Bekasi', id: 'Open Junior +76 Kg Putra', proof: 'assets/award-walikota.jpg' },
+      { rank: 'FINALIS', type: 'finalist', cat: 'jaringan', year: '2025', title: 'Kejuaraan Nasional Engineering Network', org: 'Kompetisi Nasional Bidang Jaringan', id: 'Kategori Networking / TKJ', proof: 'assets/award-eng-net.jpg' },
+      { rank: 'JUARA 1', type: 'gold', cat: 'speaking', year: 'SMP', title: 'Stand Up Comedy Kota Bekasi', org: 'Tingkat SMP Se-Kota Bekasi', id: '', proof: 'assets/award-standup-bekasi.jpg' },
+      { rank: 'FINALIS', type: 'finalist', cat: 'speaking', year: 'SMP', title: 'Stand Up Comedy Tingkat Provinsi Jawa Barat', org: 'Tingkat Provinsi Jawa Barat', id: '', proof: 'assets/award-standup-jabar.jpg' },
+      { rank: 'JUARA 1', type: 'gold', cat: 'speaking', year: 'SMP', title: 'Lomba Pidato Tingkat Sekolah', org: 'SMPN 41 Kota Bekasi', id: '', proof: 'assets/award-pidato.jpg' },
+      { rank: 'FINALIS', type: 'finalist', cat: 'akademik', year: 'SD', title: 'OSN IPA Kota Bekasi', org: 'Olimpiade Sains Nasional Tingkat Kota', id: 'Jenjang SD', proof: 'assets/award-osn-ipa.jpg' }
+    ];
+
+    const CERTS = [
+      { prov: 'Cisco Networking Academy', cls: 'prov-cisco', title: 'CCNA: Introduction to Networks (ITN)', desc: 'Perangkat jaringan, IP addressing, subnetting, hingga konfigurasi router & switch di Cisco Packet Tracer.', meta: 'Terbit: Okt 2025 · Ref: CCNAITNUpdated20251023-32-121xzt.pdf', proof: 'assets/cert-ccna.jpg' },
+      { prov: 'Cisco Networking Academy', cls: 'prov-cisco', title: 'Introduction to Cybersecurity', desc: 'Dasar keamanan siber, ancaman digital, proteksi jaringan, dan praktik pertahanan sistem.', meta: 'Cisco Verified Credential', proof: 'assets/cert-cisco-cyber.jpg' },
+      { prov: 'Cisco Networking Academy', cls: 'prov-cisco', title: 'Introduction to IoT & Digital Transformation', desc: 'Fundamental Internet of Things, otomasi perangkat, sensor, dan transformasi digital.', meta: 'Cisco Verified Credential', proof: 'assets/cert-cisco-iot.jpg' },
+      { prov: 'Cisco Networking Academy', cls: 'prov-cisco', title: 'Introduction to Modern AI', desc: 'Konsep dasar kecerdasan buatan modern, model AI, dan pemanfaatannya secara bijak.', meta: 'Terbit: Okt 2025 · Ref: Cisco_AI_Introduction.pdf', proof: 'assets/cert-cisco-ai.jpg' },
+      { prov: 'Dicoding Indonesia', cls: 'prov-dicoding', title: 'Menguasai Machine Learning & AI: Dari Data ke Deep Learning', desc: 'Pembelajaran terstruktur dari pengolahan data hingga fondasi deep learning.', meta: 'Terbit: Des 2025 – Berlaku s.d. Des 2028', proof: 'assets/cert-dicoding-ml.jpg' },
+      { prov: 'Dicoding × Google Cloud', cls: 'prov-dicoding', title: 'Belajar Dasar AI', desc: 'Pengenalan kecerdasan buatan, machine learning, dan penerapannya di ekosistem cloud.', meta: 'Dicoding Indonesia Credential', proof: 'assets/cert-dicoding-gcai.jpg' },
+      { prov: 'Dicoding × AWS', cls: 'prov-dicoding', title: 'Belajar Dasar Cloud Computing', desc: 'Fondasi komputasi awan, infrastruktur, jaringan, dan keamanan dasar AWS.', meta: 'Dicoding Indonesia Credential', proof: 'assets/cert-dicoding-aws-cloud.jpg' },
+      { prov: 'Dicoding × AWS', cls: 'prov-dicoding', title: 'Belajar Generative AI', desc: 'Dasar-dasar generative AI, prompt engineering, dan pemanfaatan layanan AI modern.', meta: 'Dicoding Indonesia Credential', proof: 'assets/cert-dicoding-aws-genai.jpg' },
+      { prov: 'Microsoft Office · Jogja College', cls: 'prov-mos', title: 'Microsoft Office Specialist (Word, Excel, PowerPoint)', desc: 'Sertifikasi penguasaan aplikasi perkantoran produktivitas dengan capaian nilai sangat baik.', meta: 'Range Nilai: 89 – 92', proof: 'assets/cert-mos-jogja.jpg' }
+    ];
+
+    // =========================================================================
+    // HELPER: SMART IMAGE HTML (Shows real photo if found, sleek cyber card otherwise)
+    // =========================================================================
+    function smartImgHTML(src, icon, title, themeClass = '', alt = '') {
+      const safeAlt = (alt || title || 'Dokumentasi').replace(/"/g, '&quot;');
+      return `
+        <div class="smart-img">
+          <div class="smart-fallback ${themeClass}">
+            <div class="sf-icon">${icon}</div>
+            <div class="sf-title">${title}</div>
+            <div class="sf-path">${src}</div>
+          </div>
+          <img src="${src}" alt="${safeAlt}" loading="lazy" onerror="this.style.display='none'" />
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // RENDER PROJECTS
+    // =========================================================================
+    function renderProjects(filter = 'all') {
+      const grid = document.getElementById('projectsGrid');
+      const items = filter === 'all' ? PROJECTS : PROJECTS.filter(p => p.category === filter);
+      grid.innerHTML = items.map(p => `
+        <article class="project-card">
+          <div class="project-banner" onclick="openCaseStudy('${p.id}')">
+            <span class="banner-overlay-badge">${p.badge}</span>
+            <span class="banner-date-badge">${p.date}</span>
+            ${smartImgHTML(p.banner.src, p.banner.icon, p.banner.title, p.banner.theme, p.title)}
+          </div>
+          <div class="project-body">
+            <h3>${p.title}</h3>
+            <p>${p.short}</p>
+            <div class="value-note">✦ ${p.value}</div>
+            <div class="tags">${p.tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>
+            <div class="project-footer">
+              <span class="doc-count">📷 ${p.shots.length} Slot Dokumentasi</span>
+              <button class="btn btn-secondary btn-sm" onclick="openCaseStudy('${p.id}')">Case Study →</button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // =========================================================================
+    // RENDER EXPERIENCES (With Embedded Photo Strips!)
+    // =========================================================================
+    function renderExperiences() {
+      const list = document.getElementById('expList');
+      list.innerHTML = EXPERIENCES.map((e, eIdx) => `
+        <div class="exp-card">
+          <div class="exp-header">
+            <div>
+              <div class="exp-title">${e.title}</div>
+              <div class="exp-org">${e.org}</div>
+              <div class="exp-loc">📍 ${e.loc}</div>
+            </div>
+            <span class="exp-date-pill">${e.date}</span>
+          </div>
+          <ul class="exp-bullets">
+            ${e.bullets.map(b => `<li>${b}</li>`).join('')}
+          </ul>
+          <div class="doc-strip-label">📷 Dokumentasi Kegiatan (${e.docs.length} Foto — klik untuk perbesar)</div>
+          <div class="doc-strip">
+            ${e.docs.map((d, dIdx) => `
+              <div class="doc-thumb" onclick="openExpLightbox(${eIdx}, ${dIdx})">
+                ${smartImgHTML(d.src, d.icon, d.cap, d.theme, d.cap)}
+                <div class="doc-thumb-cap">${d.cap}</div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // RENDER GALLERY
+    // =========================================================================
+    let activeGalleryItems = GALLERY;
+    function renderGallery(filter = 'all') {
+      const grid = document.getElementById('galleryGrid');
+      activeGalleryItems = filter === 'all' ? GALLERY : GALLERY.filter(g => g.cat === filter);
+      grid.innerHTML = activeGalleryItems.map((g, idx) => `
+        <div class="gallery-item" onclick="openGalleryLightbox(${idx})">
+          <div class="gallery-media">
+            ${smartImgHTML(g.src, g.icon, g.title, g.theme, g.title)}
+          </div>
+          <div class="gallery-meta">
+            <div class="gallery-cat">${g.cat}</div>
+            <div class="gallery-title">${g.title}</div>
+            <div class="gallery-date">${g.date}</div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // RENDER AWARDS
+    // =========================================================================
+    function renderAwards(filter = 'all') {
+      const grid = document.getElementById('awardsGrid');
+      const items = filter === 'all' ? AWARDS : AWARDS.filter(a => a.cat === filter);
+      grid.innerHTML = items.map((a, idx) => {
+        const badgeCls = a.type === 'gold' ? 'rank-gold' : a.type === 'silver' ? 'rank-silver' : 'rank-finalist';
+        return `
+          <div class="award-card">
+            <div>
+              <div class="award-top">
+                <span class="rank-badge ${badgeCls}">${a.rank}</span>
+                <span class="award-year">${a.year}</span>
+              </div>
+              <h3>${a.title}</h3>
+              <div class="award-org">${a.org}</div>
+              ${a.id ? `<div class="award-id">${a.id}</div>` : `<div class="award-id">&nbsp;</div>`}
+            </div>
+            <button class="proof-btn" onclick='openSingleProof(${JSON.stringify({src: a.proof, title: a.rank + " — " + a.title, sub: a.org + (a.id ? " · " + a.id : ""), icon: "🏅", theme: a.type === "gold" ? "theme-amber" : "theme-violet"})})'>
+              Lihat Bukti Piagam / Foto ↗
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // RENDER CERTIFICATIONS
+    // =========================================================================
+    function renderCerts() {
+      const grid = document.getElementById('certsGrid');
+      grid.innerHTML = CERTS.map(c => `
+        <div class="cert-card">
+          <div>
+            <span class="provider-pill ${c.cls}">${c.prov}</span>
+            <h3>${c.title}</h3>
+            <p class="cert-desc">${c.desc}</p>
+            <div class="cert-meta">${c.meta}</div>
+          </div>
+          <button class="proof-btn" onclick='openSingleProof(${JSON.stringify({src: c.proof, title: c.title, sub: c.prov + " · " + c.meta, icon: "📜", theme: c.cls === "prov-dicoding" ? "theme-emerald" : c.cls === "prov-mos" ? "theme-violet" : ""})})'>
+            Lihat Sertifikat ↗
+          </button>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // CASE STUDY MODAL
+    // =========================================================================
+    const caseModal = document.getElementById('caseModal');
+    const caseContent = document.getElementById('caseModalContent');
+
+    function openCaseStudy(id) {
+      const p = PROJECTS.find(x => x.id === id);
+      if (!p) return;
+      caseContent.innerHTML = `
+        <div class="section-tag" style="margin-bottom:0.35rem;">${p.badge} · ${p.date}</div>
+        <h2 style="font-size:1.6rem; font-weight:800; padding-right:2.5rem; margin-bottom:0.6rem;">${p.title}</h2>
+        <div class="value-note" style="margin-bottom:1rem;">✦ ${p.value}</div>
+        <p style="color:#cbd5e1; font-size:0.94rem; margin-bottom:1.1rem;">${p.overview}</p>
+        <div class="doc-strip-label">📷 Dokumentasi & Screenshot Proyek (Klik untuk perbesar)</div>
+        <div class="modal-case-grid">
+          ${p.shots.map((s, i) => `
+            <div class="modal-case-shot" onclick="openProjectShotLightbox('${p.id}', ${i})">
+              ${smartImgHTML(s.src, s.icon, s.title, s.theme, s.title)}
+            </div>
+          `).join('')}
+        </div>
+        <h4 style="font-size:0.95rem; font-weight:700; color:var(--cyan); margin:1.25rem 0 0.55rem;">Poin Teknis & Implementasi</h4>
+        <ul class="exp-bullets" style="margin-bottom:1.25rem;">
+          ${p.highlights.map(h => `<li>${h}</li>`).join('')}
+        </ul>
+        <div class="tags" style="margin-bottom:1.3rem;">${p.tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>
+        <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
+          <a href="https://wa.me/6285714731080?text=${encodeURIComponent('[Web] Halo Yoan, saya tertarik membahas proyek "' + p.title + '".')}" target="_blank" class="btn btn-primary btn-sm">Diskusikan Proyek Ini via WA</a>
+          <button class="btn btn-secondary btn-sm" onclick="closeCase()">Tutup</button>
+        </div>
+      `;
+      caseModal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeCase() {
+      caseModal.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+    document.getElementById('closeCaseModal').addEventListener('click', closeCase);
+    caseModal.addEventListener('click', e => { if (e.target === caseModal) closeCase(); });
+
+    // =========================================================================
+    // LIGHTBOX CONTROLLER
+    // =========================================================================
+    const lbModal = document.getElementById('lightboxModal');
+    const lbStage = document.getElementById('lbStage');
+    const lbTitle = document.getElementById('lbTitle');
+    const lbSub = document.getElementById('lbSub');
+    const lbPathHint = document.getElementById('lbPathHint');
+    const lbPrev = document.getElementById('lbPrev');
+    const lbNext = document.getElementById('lbNext');
+
+    let lbList = [];
+    let lbIndex = 0;
+
+    function showLightbox(list, startIdx) {
+      lbList = list;
+      lbIndex = startIdx;
+      renderLbItem();
+      lbModal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function renderLbItem() {
+      const item = lbList[lbIndex];
+      if (!item) return;
+      lbStage.innerHTML = smartImgHTML(item.src, item.icon || '📷', item.title, item.theme || '', item.title);
+      lbTitle.textContent = item.title;
+      lbSub.textContent = item.sub || '';
+      lbPathHint.textContent = `File slot: ${item.src} (${lbIndex + 1}/${lbList.length})`;
+      const showNav = lbList.length > 1;
+      lbPrev.style.display = showNav ? 'grid' : 'none';
+      lbNext.style.display = showNav ? 'grid' : 'none';
+    }
+
+    function openExpLightbox(expIdx, docIdx) {
+      const exp = EXPERIENCES[expIdx];
+      showLightbox(exp.docs.map(d => ({ src: d.src, title: d.cap, sub: exp.title + ' — ' + exp.org, icon: d.icon, theme: d.theme })), docIdx);
+    }
+
+    function openGalleryLightbox(idx) {
+      showLightbox(activeGalleryItems.map(g => ({ src: g.src, title: g.title, sub: g.cat + ' · ' + g.date, icon: g.icon, theme: g.theme })), idx);
+    }
+
+    function openProjectShotLightbox(projId, shotIdx) {
+      const p = PROJECTS.find(x => x.id === projId);
+      if (!p) return;
+      showLightbox(p.shots.map(s => ({ src: s.src, title: s.title, sub: p.title + ' — ' + s.sub, icon: s.icon, theme: s.theme })), shotIdx);
+    }
+
+    function openSingleProof(obj) {
+      showLightbox([obj], 0);
+    }
+
+    function closeLb() {
+      lbModal.classList.remove('open');
+      if (!caseModal.classList.contains('open')) document.body.style.overflow = '';
+    }
+
+    lbPrev.addEventListener('click', () => { lbIndex = (lbIndex - 1 + lbList.length) % lbList.length; renderLbItem(); });
+    lbNext.addEventListener('click', () => { lbIndex = (lbIndex + 1) % lbList.length; renderLbItem(); });
+    document.getElementById('closeLightbox').addEventListener('click', closeLb);
+    lbModal.addEventListener('click', e => { if (e.target === lbModal) closeLb(); });
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        if (lbModal.classList.contains('open')) closeLb();
+        else if (caseModal.classList.contains('open')) closeCase();
+      } else if (lbModal.classList.contains('open') && lbList.length > 1) {
+        if (e.key === 'ArrowLeft') { lbIndex = (lbIndex - 1 + lbList.length) % lbList.length; renderLbItem(); }
+        if (e.key === 'ArrowRight') { lbIndex = (lbIndex + 1) % lbList.length; renderLbItem(); }
+      }
+    });
+
+    // =========================================================================
+    // FILTERS
+    // =========================================================================
+    function wireFilters(barId, callback) {
+      const bar = document.getElementById(barId);
+      bar.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          bar.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          callback(btn.dataset.filter);
+        });
+      });
+    }
+
+    wireFilters('projFilters', renderProjects);
+    wireFilters('galleryFilters', renderGallery);
+    wireFilters('awardFilters', renderAwards);
+
+    // =========================================================================
+    // WHATSAPP TOPIC BUILDER & COPY EMAIL
+    // =========================================================================
+    const topicPills = document.querySelectorAll('#topicPills .topic-pill');
+    const waPreviewText = document.getElementById('waPreviewText');
+    const waMainBtn = document.getElementById('waMainBtn');
+    const fabWa = document.getElementById('fabWa');
+
+    topicPills.forEach(pill => {
+      pill.addEventListener('click', () => {
+        topicPills.forEach(p => p.classList.remove('active'));
+        pill.classList.add('active');
+        const msg = pill.dataset.msg;
+        waPreviewText.textContent = msg;
+        const url = `https://wa.me/6285714731080?text=${encodeURIComponent(msg)}`;
+        waMainBtn.href = url;
+        fabWa.href = url;
+      });
+    });
+
+    const toast = document.getElementById('toast');
+    document.getElementById('copyEmailBtn').addEventListener('click', () => {
+      navigator.clipboard.writeText('yoanbunayya@gmail.com').then(() => {
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 2200);
+      });
+    });
+
+    // =========================================================================
+    // MOBILE MENU, SPOTLIGHT & SCROLL REVEAL
+    // =========================================================================
+    const hamburgerBtn = document.getElementById('hamburgerBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    hamburgerBtn.addEventListener('click', () => mobileMenu.classList.toggle('open'));
+    mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.remove('open')));
+
+    const spotlight = document.getElementById('spotlight');
+    document.addEventListener('mousemove', e => {
+      spotlight.style.setProperty('--mx', `${e.clientX}px`);
+      spotlight.style.setProperty('--my', `${e.clientY}px`);
+    });
+
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08 });
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    // Active Nav Highlight
+    const navLinks = document.querySelectorAll('header nav a[href^="#"]');
+    const secObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const id = entry.target.id;
+          navLinks.forEach(a => {
+            a.classList.toggle('active', a.getAttribute('href') === `#${id}`);
+          });
+        }
+      });
+    }, { rootMargin: '-40% 0px -55% 0px' });
+    document.querySelectorAll('section[id]').forEach(s => secObserver.observe(s));
+
+    // =========================================================================
+    // INIT
+    // =========================================================================
+    renderProjects();
+    renderExperiences();
+    renderGallery();
+    renderAwards();
+    renderCerts();
+  </script>
+</body>
+</html>
